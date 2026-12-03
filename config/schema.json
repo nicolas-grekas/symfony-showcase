@@ -1003,7 +1003,8 @@
                                         "additionalProperties": {
                                             "$ref": "#/$defs/types/variable"
                                         },
-                                        "minProperties": 1
+                                        "minProperties": 1,
+                                        "minItems": 1
                                     }
                                 },
                                 "patternProperties": {
@@ -1438,6 +1439,11 @@
                                                 "fetch_mode_subselect_batch_size": {
                                                     "$ref": "#/$defs/types/scalar"
                                                 },
+                                                "use_schema_editor_api": {
+                                                    "$ref": "#/$defs/types/boolean_null",
+                                                    "default": null,
+                                                    "description": "Set to \"true\" or \"false\" to explicitly opt in or out of the schema editor API for schema generation. Requires doctrine/dbal 4.5 or higher and doctrine/orm 3.8 or higher."
+                                                },
                                                 "repository_factory": {
                                                     "$ref": "#/$defs/types/scalar",
                                                     "default": "doctrine.orm.container_repository_factory"
@@ -1727,6 +1733,7 @@
                                                 "quote_strategy": "doctrine.orm.quote_strategy.default",
                                                 "typed_field_mapper": "doctrine.orm.typed_field_mapper.default",
                                                 "entity_listener_resolver": null,
+                                                "use_schema_editor_api": null,
                                                 "repository_factory": "doctrine.orm.container_repository_factory",
                                                 "schema_ignore_classes": [],
                                                 "validate_xml_mapping": false,
@@ -1736,7 +1743,8 @@
                                                 "identity_generation_preferences": []
                                             }
                                         },
-                                        "minProperties": 1
+                                        "minProperties": 1,
+                                        "minItems": 1
                                     },
                                     "resolve_target_entities": {
                                         "$ref": "#/$defs/types/object_null",
@@ -1930,6 +1938,11 @@
                                     },
                                     "fetch_mode_subselect_batch_size": {
                                         "$ref": "#/$defs/types/scalar"
+                                    },
+                                    "use_schema_editor_api": {
+                                        "$ref": "#/$defs/types/boolean_null",
+                                        "default": null,
+                                        "description": "Set to \"true\" or \"false\" to explicitly opt in or out of the schema editor API for schema generation. Requires doctrine/dbal 4.5 or higher and doctrine/orm 3.8 or higher."
                                     },
                                     "repository_factory": {
                                         "$ref": "#/$defs/types/scalar",
@@ -3197,7 +3210,7 @@
                                     },
                                     "save_path": {
                                         "$ref": "#/$defs/types/scalar",
-                                        "description": "Defaults to \"%kernel.cache_dir%/sessions\" if the \"handler_id\" option is not null."
+                                        "description": "Defaults to \"%kernel.share_dir%/sessions\" if the \"handler_id\" option is not null."
                                     },
                                     "metadata_update_threshold": {
                                         "$ref": "#/$defs/types/integer",
@@ -3840,7 +3853,7 @@
                                             "properties": {
                                                 "scope": {
                                                     "$ref": "#/$defs/types/scalar",
-                                                    "description": "The regular expression that the request URL must match before adding the other options. When none is provided, the base URI is used instead."
+                                                    "description": "The regular expression that the request URL must match before adding the other options. When none is provided, the base URI is used instead. The regular expression should end with a \"/\", for example \"https://api\\.github\\.com/\", so that it doesn't match other hosts."
                                                 },
                                                 "base_uri": {
                                                     "$ref": "#/$defs/types/scalar",
@@ -4980,7 +4993,7 @@
                                                 "additionalProperties": {
                                                     "$ref": "#/$defs/types/scalar"
                                                 },
-                                                "description": "Recipient PGP public keys, as a map of email address to public key file path. Cannot be used together with \"repository\"."
+                                                "description": "Recipient PGP public keys, as a map of email address to the path of a file holding exactly one key with a user ID for that address. Cannot be used together with \"repository\"."
                                             },
                                             "binary": {
                                                 "$ref": "#/$defs/types/scalar",
@@ -5015,7 +5028,7 @@
                                             "hide_recipients": {
                                                 "$ref": "#/$defs/types/boolean",
                                                 "default": false,
-                                                "description": "Hide every recipient's key ID in the encrypted message (gpg --hidden-recipient). Recipients listed in the Bcc header are always hidden regardless of this option; set it to true to also hide To and Cc recipients."
+                                                "description": "Hide every recipient's key ID in the encrypted message (gpg --hidden-recipient-file). Recipients listed in the Bcc header are always hidden regardless of this option; set it to true to also hide To and Cc recipients."
                                             },
                                             "on_missing_key": {
                                                 "anyOf": [
@@ -7249,7 +7262,8 @@
                                     "!php/enum Symfony\\Component\\Security\\Http\\Authentication\\ExposeSecurityLevel::AccountStatus",
                                     "account_status",
                                     "!php/enum Symfony\\Component\\Security\\Http\\Authentication\\ExposeSecurityLevel::All",
-                                    "all"
+                                    "all",
+                                    null
                                 ]
                             },
                             {
@@ -7380,6 +7394,7 @@
                             ]
                         },
                         "minProperties": 1,
+                        "minItems": 1,
                         "examples": [
                             {
                                 "App\\Entity\\User1": "auto",
@@ -7607,6 +7622,7 @@
                             "additionalProperties": false
                         },
                         "minProperties": 1,
+                        "minItems": 1,
                         "examples": [
                             {
                                 "my_memory_provider": {
@@ -9107,8 +9123,7 @@
                                                                             "$ref": "#/$defs/types/array_null",
                                                                             "items": {
                                                                                 "$ref": "#/$defs/types/scalar"
-                                                                            },
-                                                                            "minItems": 1
+                                                                            }
                                                                         },
                                                                         {
                                                                             "type": [
@@ -9116,7 +9131,7 @@
                                                                             ]
                                                                         }
                                                                     ],
-                                                                    "description": "Identifiers of this resource server, one of which the \"aud\" of the token must name. A single identifier may be given as a string."
+                                                                    "description": "Identifiers of this resource server, one of which the \"aud\" of the token must name. A single identifier may be given as a string. Defaults to the \"resource\" of \"resource_metadata\" when it is a URL."
                                                                 },
                                                                 "issuers": {
                                                                     "$ref": "#/$defs/types/array_null",
@@ -9289,7 +9304,7 @@
                                                                                     ]
                                                                                 }
                                                                             ],
-                                                                            "description": "Identifiers of this resource server, one of which the \"aud\" of the introspection response must name. A single identifier may be given as a string."
+                                                                            "description": "Identifiers of this resource server, one of which the \"aud\" of the introspection response must name. A single identifier may be given as a string. Defaults to the \"resource\" of \"resource_metadata\" when it is a URL."
                                                                         },
                                                                         "issuer": {
                                                                             "$ref": "#/$defs/types/scalar",
@@ -9670,10 +9685,9 @@
                                                             "minItems": 1,
                                                             "default": [
                                                                 "ES256",
-                                                                "PS256",
                                                                 "RS256"
                                                             ],
-                                                            "description": "The algorithms a proof may be signed with, announced in the challenge."
+                                                            "description": "The algorithms a proof may be signed with, announced in the challenge. \"PS256\", \"PS384\" and \"PS512\" need the GMP or BCMath extension."
                                                         },
                                                         "cache": {
                                                             "$ref": "#/$defs/types/scalar",
@@ -9707,10 +9721,9 @@
                                                                     "minItems": 1,
                                                                     "default": [
                                                                         "ES256",
-                                                                        "PS256",
                                                                         "RS256"
                                                                     ],
-                                                                    "description": "The algorithms a proof may be signed with, announced in the challenge."
+                                                                    "description": "The algorithms a proof may be signed with, announced in the challenge. \"PS256\", \"PS384\" and \"PS512\" need the GMP or BCMath extension."
                                                                 }
                                                             ]
                                                         }
@@ -9727,7 +9740,6 @@
                                                 "enabled": false,
                                                 "algorithms": [
                                                     "ES256",
-                                                    "PS256",
                                                     "RS256"
                                                 ],
                                                 "cache": "cache.security",
@@ -10067,7 +10079,8 @@
                             },
                             "additionalProperties": false
                         },
-                        "minProperties": 1
+                        "minProperties": 1,
+                        "minItems": 1
                     },
                     "access_control": {
                         "$ref": "#/$defs/types/array_null",
@@ -11064,6 +11077,20 @@
                     "default_transport": {
                         "$ref": "#/$defs/types/scalar",
                         "default": "default"
+                    },
+                    "mercure": {
+                        "$ref": "#/$defs/types/object_null",
+                        "properties": {
+                            "ignore_cookie_domain_errors": {
+                                "$ref": "#/$defs/types/boolean",
+                                "default": false,
+                                "description": "Render nothing and log a warning, instead of failing, when the authorization cookie of a private stream source cannot be created because the page is served on another domain than the hub"
+                            }
+                        },
+                        "additionalProperties": false,
+                        "default": {
+                            "ignore_cookie_domain_errors": false
+                        }
                     }
                 },
                 "additionalProperties": false
@@ -12499,7 +12526,8 @@
                                                         },
                                                         "additionalProperties": false
                                                     },
-                                                    "minProperties": 1
+                                                    "minProperties": 1,
+                                                    "minItems": 1
                                                 }
                                             ]
                                         },
@@ -13034,7 +13062,8 @@
                                                                 },
                                                                 "additionalProperties": false
                                                             },
-                                                            "minProperties": 1
+                                                            "minProperties": 1,
+                                                            "minItems": 1
                                                         }
                                                     ]
                                                 }
@@ -13479,7 +13508,8 @@
                                                 },
                                                 "additionalProperties": false
                                             },
-                                            "minProperties": 1
+                                            "minProperties": 1,
+                                            "minItems": 1
                                         }
                                     ]
                                 },
@@ -14014,7 +14044,8 @@
                                                         },
                                                         "additionalProperties": false
                                                     },
-                                                    "minProperties": 1
+                                                    "minProperties": 1,
+                                                    "minItems": 1
                                                 }
                                             ]
                                         }
