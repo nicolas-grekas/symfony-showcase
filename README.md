@@ -6,7 +6,7 @@ exercise the features of Symfony 8.2 the way an application would use them. The
 [docs/8.2-vs-8.1.md](docs/8.2-vs-8.1.md) shows what 8.2 saves, feature by feature, and what 8.0
 and 8.1 saved before it. What building
 it found, bugs and rough edges of 8.2 included, is listed in [LEDGER.md](LEDGER.md) with
-the pull requests that fix them. The Symfony ones are all merged in 8.2.x-dev.
+the pull requests that fix them. The Symfony ones are all in Symfony 8.2.0.
 
 ## Running it
 
