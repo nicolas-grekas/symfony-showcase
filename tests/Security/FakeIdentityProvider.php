@@ -37,7 +37,6 @@ final class FakeIdentityProvider
     {
         $now = time();
         $jws = (new JWSBuilder(new AlgorithmManager([new RS256()])))
-            ->create()
             ->withPayload(json_encode([
                 'iss' => $_SERVER['OIDC_ISSUER'],
                 'aud' => $audience,

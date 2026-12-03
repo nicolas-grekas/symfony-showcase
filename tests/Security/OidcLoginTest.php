@@ -251,7 +251,6 @@ final class OidcLoginTest extends WebTestCase
     private static function sign(array $claims, string $type = 'JWT'): string
     {
         $jws = (new JWSBuilder(new AlgorithmManager([new RS256()])))
-            ->create()
             ->withPayload(json_encode($claims))
             ->addSignature(self::key(), ['alg' => 'RS256', 'typ' => $type, 'kid' => self::key()->get('kid')])
             ->build();
